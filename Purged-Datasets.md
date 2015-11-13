@@ -1,3 +1,7 @@
+Update 11/13/15
+Seattle Crimes never got ingested properly. I tried to remove it from the admin panel but it's still malingering. Possible bug.
+https://data.seattle.gov/api/views/jydm-466h/rows.csv?accessType=DOWNLOAD
+
 On 9/21/15 I did a litle housecleaning and removed a bunch of datasets that never uploaded properly. I'm posting them here for posterity. Maybe after some ETL tweaks we can bring some in successfully.
 (See https://github.com/UrbanCCD-UChicago/plenario/issues/182)
 
