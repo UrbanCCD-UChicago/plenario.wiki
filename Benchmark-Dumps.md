@@ -24,3 +24,16 @@ timeseries_san_francisco|38.962619083
 timeseries_311|83.413743583
 total_latency|385.91692575
 elapsed_time|1165.942932844162
+
+10/16/15 - New DB infrastructure (RDS), 5GB shared_buffers, no provisioned IOPS
+===
+query_name|average_latency_in_seconds
+-----------|---------------------------
+timeseries_chicago_broad|4.635381667
+timeseries_everywhere|58.555490583
+detail_homicides|80.315726917
+timeseries_chicago_narrow|29.484312582999998
+timeseries_san_francisco|5.83110325
+timeseries_311|70.96628975
+total_latency|249.78830475
+elapsed_time|775.9999129772186
