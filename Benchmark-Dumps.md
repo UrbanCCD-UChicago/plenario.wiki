@@ -12,7 +12,7 @@
 |total_latency|277.629247333
 |elapsed_time|847.6259911060333
 
-10/16/15 - New DB infrastructure (RDS), 4GB sared_buffers, no provisioned IOPS
+10/16/15 - New DB infrastructure (RDS), 4GB shared_buffers, no provisioned IOPS
 ===
 |query_name|average_latency_in_seconds
 -----------|---------------------------
