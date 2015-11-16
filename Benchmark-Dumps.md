@@ -37,3 +37,17 @@ timeseries_san_francisco|5.83110325
 timeseries_311|70.96628975
 total_latency|249.78830475
 elapsed_time|775.9999129772186
+
+10/16/15 - Original DB infrastructure
+===
+
+query_name|average_latency_in_seconds
+-----------|---------------------------
+timeseries_chicago_broad|14.202751249999999
+timeseries_everywhere|18.630683917
+detail_homicides|102.17931241699999
+timeseries_chicago_narrow|26.017142167000003
+timeseries_san_francisco|32.591122417
+timeseries_311|64.150085917
+total_latency|257.771098085
+elapsed_time|773.3916208744049
