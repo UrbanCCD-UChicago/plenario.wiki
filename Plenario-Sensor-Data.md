@@ -88,6 +88,7 @@ ArrayOfThings1 = {
 /* 
 Remaining Questions:
 -Do we want single element lists for attributes and derivations?
--Does complying with OGC observation formatting standards (https://en.wikipedia.org/wiki/Observations_and_Measurements) allow us to integrate into existing client systems more easily? Is that worth it?
+-Does complying with OGC observation formatting standards (https://en.wikipedia.org/wiki/Observations_and_Measurements) 
+allow us to integrate into existing client systems more easily? Is that worth it?
 */
 ```
