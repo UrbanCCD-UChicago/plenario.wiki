@@ -14,7 +14,7 @@ ArrayOfThings = {
     'nodes': ['ArrayOfThings1', 'ArrayOfThings2',...],
     'topics': [
         'temperature': {
-	    'type': 'numeric',
+            'type': 'numeric',
             'unit': 'degrees F',
 	    ...
 	},
