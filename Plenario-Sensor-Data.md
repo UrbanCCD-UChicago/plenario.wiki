@@ -4,8 +4,8 @@ I dumped my first thoughts on this topic [here](https://gist.github.com/WillEngl
 
 This document concerns the web developer-focused sensor data API. I think the needs of this community are different enough from the needs of the scientific community that they'll need different access methods (I'm skeptical that both can be reconciled in a single API, but I'm open to suggestions). I'll assume here that the Array of Things data producer will have a publication module that can export the data in different formats to different consumers. One such consumer will be a document store to distribute static data dumps with DOIs for scientific citation. Another consumer might be the [NOAA Meteorological Assimilation Data Ingest System](http://madis.noaa.gov/), with its own metadata requirements.
 
-```
-**Sample Metadata JSON for a Sensor Network**
+```javascript
+// Sample Metadata JSON for a Sensor Network
 
 ArrayOfThings = {
     'maintainer-email': 'data.engineer@uchicago.edu',
@@ -14,25 +14,26 @@ ArrayOfThings = {
     'nodes': ['ArrayOfThings1', 'ArrayOfThings2',...],
     'topics': [
         'temperature': {
-            'type': 'numeric',
-            'unit': 'degrees F',
+	    'attributes': ['temperature'],
+	    'types': ['numeric'],
+            'units': ['degrees Fahrenheit'],
 	    ...
 	},
 	'numPeople': {
-            'type': ['numeric','numeric'],
-	    'unit': ['people','certainty'],
+	    'attributes': ['numPeople', 'certainty'],
+	    'types': ['numeric','numeric'],
+	    'units': ['people seen on camera', 'certainty as a fraction'],
 	    ...
 	},
         ...
     ],
 };
 
-**Sample Metadata JSON for a Node**
+// Sample Metadata JSON for a Node
 
 ArrayOfThings1 = {
     'version': '1.2.5',
     'location': [-87.91372618, 41.64625754],
-    'operational': true,
     'topics': ['temperature', 'numPeople',...],
     'derivations': [
         'temperature': [
@@ -61,9 +62,9 @@ ArrayOfThings1 = {
     ],
 };
 
-**Sample Observation JSON**
+// Sample Observation JSON
 
-Obs1467314815 = {
+{
     'id': 'ArrayOfThings1',
     'version': '1.2.5',
     'time': 1467314815,
@@ -80,4 +81,9 @@ Obs1467314815 = {
 	...
     ],
 };
+
+/* 
+Remaining Questions:
+Do we want single element lists for attributes and derivations?
+*/
 ```
