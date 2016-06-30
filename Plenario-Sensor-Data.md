@@ -15,15 +15,30 @@ ArrayOfThings = {
     'nodes': ['ArrayOfThings1', 'ArrayOfThings2',...],
     'topics': [
         'temperature': {
-            'attributes': ['temperature'],
-            'types': ['numeric'],
-            'units': ['degrees Fahrenheit'],
+            'attributes': [
+                'temperature': {
+                    'type': 'numeric',
+                    'unit': 'degrees Fahrenheit',
+                    ...
+                },
+                ...
+            ],
             ...
         },
         'numPeople': {
-            'attributes': ['numPeople', 'certainty'],
-            'types': ['numeric','numeric'],
-            'units': ['people seen on camera', 'certainty as a fraction'],
+            'attributes': [
+                'numPeople': [
+                    'type': 'numeric',
+                    'unit': 'people seen on camera',
+                    ...
+                ],
+                'certainty': [
+                    'type': 'numeric',
+                    'unit': 'certainty as a fraction',
+                    ...
+                ],
+                ...
+            ],
             ...
         },
         ...
