@@ -8,6 +8,7 @@ This document concerns the web developer-focused sensor data API. I think the ne
 // Sample Metadata JSON for a Sensor Network
 
 ArrayOfThings = {
+    'name': 'ArrayOfThings',
     'maintainer-email': 'data.engineer@uchicago.edu',
     'description': 'Brief description of this sensor network.'
     'info-link': 'https://arrayofthings.github.io/developers'
@@ -32,6 +33,7 @@ ArrayOfThings = {
 // Sample Metadata JSON for a Node
 
 ArrayOfThings1 = {
+    'id': 'ArrayOfThings1',
     'version': '1.2.5',
     'location': [-87.91372618, 41.64625754],
     'topics': ['temperature', 'numPeople',...],
