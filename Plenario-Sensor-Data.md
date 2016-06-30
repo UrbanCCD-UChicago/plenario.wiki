@@ -3,3 +3,79 @@ I dumped my first thoughts on this topic [here](https://gist.github.com/WillEngl
 # Scope: Just the Web Application API
 
 This document concerns the web developer-focused sensor data API. I think the needs of this community are different enough from the needs of the scientific community that they'll need different access methods (I'm skeptical that both can be reconciled in a single API, but I'm open to suggestions). I'll assume here that the Array of Things data producer will have a publication module that can export the data in different formats to different consumers. One such consumer will be a document store to distribute static data dumps with DOIs for scientific citation. Another consumer might be the [NOAA Meteorological Assimilation Data Ingest System](http://madis.noaa.gov/), with its own metadata requirements.
+
+**Sample Metadata JSON for Sensor Network**
+
+ArrayOfThings = {
+    'maintainer-email': 'data.engineer@uchicago.edu',
+    'description': 'Brief description of this sensor network.'
+    'info-link': 'https://arrayofthings.github.io/developers'
+    'nodes': ['ArrayOfThings1', 'ArrayOfThings2',...],
+    'topics': [
+        'temperature': {
+	    'type': 'numeric',
+            'unit': 'degrees F',
+	    ...
+	},
+	'numPeople': {
+            'type': ['numeric','numeric'],
+	    'unit': ['people','certainty'],
+	    ...
+	},
+        ...
+    ],
+};
+
+**Sample Metadata JSON for Node**
+
+ArrayOfThings1 = {
+    'version': '1.2.5',
+    'location': [-87.91372618, 41.64625754],
+    'operational': true,
+    'topics': ['temperature', 'numPeople',...],
+    'derivations': [
+        'temperature': [
+	    {
+	        'sensor type': 'temperature sensor',
+                'sensor description': 'model DS18B20+ with +- .5 degree accuracy',
+	        ...
+   	    },
+	     {
+	        'sensor type': 'temperature sensor',
+                'sensor description': 'model TMP36 with +- .3 degree accuracy',
+	        ...
+   	    },
+	    ....
+	],
+        'numPeople': [
+	    {
+	        'sensor type': 'camera',
+	        'sensor description': 'OV7670 300KP camera',
+	        'algorithm': 'Szeliski 2.5.46'
+	        ...
+	    },
+        ...
+	],
+    ...
+    ],
+};
+
+**Sample Observation JSON**
+
+Obs1467314815 = {
+    'id': 'ArrayOfThings1',
+    'version': '1.2.5',
+    'time': 1467314815,
+    'readings': [
+        'temperature': {
+	    'temperature': 89.7,
+	    ...
+	},
+	'numPeople': {
+	    'numPeople': 14,
+	    'certainty': .83,
+	    ...
+	},
+	...
+    ],
+};
