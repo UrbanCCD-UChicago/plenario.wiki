@@ -16,29 +16,16 @@ ArrayOfThings = {
     'topics': [
         'temperature': {
             'attributes': [
-                'temperature': {
-                    'type': 'numeric',
-                    'unit': 'degrees Fahrenheit',
-                    ...
-                },
-                ...
-            ],
-            ...
+                    'temperature': {
+                        'type': 'numeric',
+                        'unit': 'degrees Fahrenheit',
+                        ...
+                    },
         },
         'numPeople': {
-            'attributes': [
-                'numPeople': [
-                    'type': 'numeric',
-                    'unit': 'people seen on camera',
-                    ...
-                ],
-                'certainty': [
-                    'type': 'numeric',
-                    'unit': 'certainty as a fraction',
-                    ...
-                ],
-                ...
-            ],
+            'attributes': ['numPeople', 'certainty'],
+            'types': ['numeric','numeric'],
+            'units': ['people seen on camera', 'certainty as a fraction'],
             ...
         },
         ...
@@ -101,7 +88,7 @@ ArrayOfThings1 = {
 
 /* 
 Remaining Questions:
-Do we want single element lists for attributes and derivations?
-Does complying to 
+-Do we want single element lists for attributes and derivations?
+-Does complying with OGC observation formatting standards (https://en.wikipedia.org/wiki/Observations_and_Measurements) allow us to integrate into existing client systems more easily? Is that worth it?
 */
 ```
