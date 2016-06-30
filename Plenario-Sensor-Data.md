@@ -4,8 +4,7 @@ I dumped my first thoughts on this topic [here](https://gist.github.com/WillEngl
 
 This document concerns the web developer-focused sensor data API. I think the needs of this community are different enough from the needs of the scientific community that they'll need different access methods (I'm skeptical that both can be reconciled in a single API, but I'm open to suggestions). I'll assume here that the Array of Things data producer will have a publication module that can export the data in different formats to different consumers. One such consumer will be a document store to distribute static data dumps with DOIs for scientific citation. Another consumer might be the [NOAA Meteorological Assimilation Data Ingest System](http://madis.noaa.gov/), with its own metadata requirements.
 
-``
-**Sample Metadata JSON for Sensor Network**
+`**Sample Metadata JSON for Sensor Network**
 
 ArrayOfThings = {
     'maintainer-email': 'data.engineer@uchicago.edu',
@@ -79,5 +78,4 @@ Obs1467314815 = {
 	},
 	...
     ],
-};
-``
+};`
