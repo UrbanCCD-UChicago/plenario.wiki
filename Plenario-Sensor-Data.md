@@ -23,7 +23,7 @@ ArrayOfThings = {
 	'numPeople': {
 	    'attributes': ['numPeople', 'certainty'],
 	    'types': ['numeric','numeric'],
-	    'units': ['people seen on camera', 'certainty as a fraction'],
+            'units': ['people seen on camera', 'certainty as a fraction'],
 	    ...
 	},
         ...
