@@ -15,19 +15,17 @@ ArrayOfThings = {
     'nodes': ['ArrayOfThings1', 'ArrayOfThings2',...],
     'topics': [
         'temperature': {
-            'attributes': [
-                    'temperature': {
-                        'type': 'numeric',
-                        'unit': 'degrees Fahrenheit',
-                        ...
-                    },
-        },
-        'numPeople': {
+	    'attributes': ['temperature'],
+            'types': ['numeric'],
+            'units': ['degrees Fahrenheit'],
+	    ...
+	},
+	'numPeople': {
             'attributes': ['numPeople', 'certainty'],
             'types': ['numeric','numeric'],
             'units': ['people seen on camera', 'certainty as a fraction'],
-            ...
-        },
+	    ...
+	},
         ...
     ],
 };
@@ -42,28 +40,28 @@ ArrayOfThings1 = {
     'derivations': [
         'temperature': [
             {
-                'sensor type': 'temperature sensor',
-                'sensor description': 'model DS18B20+ with +- .5 degree accuracy',
-                ...
+		'sensor type': 'temperature sensor',
+		'sensor description': 'model DS18B20+ with +- .5 degree accuracy',
+		...
             },
             {
-                'sensor type': 'temperature sensor',
-                'sensor description': 'model TMP36 with +- .3 degree accuracy',
+		'sensor type': 'temperature sensor',
+		'sensor description': 'model TMP36 with +- .3 degree accuracy',
                 ...
             },
-            ...
-        ],
+	    ...
+	],
         'numPeople': [
             {
-                'sensor type': 'camera',
-                'sensor description': 'OV7670 300KP camera',
-                'algorithm': 'Szeliski 2.5.46'
+		'sensor type': 'camera',
+		'sensor description': 'OV7670 300KP camera',
+		'algorithm': 'Szeliski 2.5.46'
                 ...
             },
             ...
-        ],
+	],
         ...
-    ]
+    ],
 };
 
 // Sample Observation JSON
@@ -76,15 +74,16 @@ ArrayOfThings1 = {
         'temperature': {
             'temperature': 89.7,
             ...
-        },
-        'numPeople': {
+	},
+	'numPeople': {
             'numPeople': 14,
             'certainty': .83,
             ...
-        }
+	},
         ...
     ],
 };
+
 
 /* 
 Remaining Questions:
