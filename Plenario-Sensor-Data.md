@@ -15,21 +15,22 @@ ArrayOfThings = {
     'nodes': ['ArrayOfThings1', 'ArrayOfThings2',...],
     'topics': [
         'temperature': {
-	    'attributes': ['temperature'],
-	    'types': ['numeric'],
-            'units': ['degrees Fahrenheit'],
-	    ...
-	},
-	'numPeople': {
-	    'attributes': ['numPeople', 'certainty'],
-	    'types': ['numeric','numeric'],
-            'units': ['people seen on camera', 'certainty as a fraction'],
-	    ...
-	},
+        'attributes': ['temperature'],
+        'types': ['numeric'],
+        'units': ['degrees Fahrenheit'],
+        ...
+    },
+    'numPeople': {
+        'attributes': ['numPeople', 'certainty'],
+        'types': ['numeric','numeric'],
+        'units': ['people seen on camera', 'certainty as a fraction'],
+        ...
+    },
         ...
     ],
 };
 
+```javascript
 // Sample Metadata JSON for a Node
 
 ArrayOfThings1 = {
@@ -39,27 +40,27 @@ ArrayOfThings1 = {
     'topics': ['temperature', 'numPeople',...],
     'derivations': [
         'temperature': [
-	    {
-	        'sensor type': 'temperature sensor',
-                'sensor description': 'model DS18B20+ with +- .5 degree accuracy',
-	        ...
-   	    },
-	     {
-	        'sensor type': 'temperature sensor',
-                'sensor description': 'model TMP36 with +- .3 degree accuracy',
-	        ...
-   	    },
-	    ...
-	],
-        'numPeople': [
-	    {
-	        'sensor type': 'camera',
-	        'sensor description': 'OV7670 300KP camera',
-	        'algorithm': 'Szeliski 2.5.46'
-	        ...
-	    },
+        {
+            'sensor type': 'temperature sensor',
+            'sensor description': 'model DS18B20+ with +- .5 degree accuracy',
+            ...
+        },
+         {
+            'sensor type': 'temperature sensor',
+            'sensor description': 'model TMP36 with +- .3 degree accuracy',
+            ...
+        },
         ...
-	],
+    ],
+        'numPeople': [
+        {
+            'sensor type': 'camera',
+            'sensor description': 'OV7670 300KP camera',
+            'algorithm': 'Szeliski 2.5.46'
+            ...
+        },
+        ...
+    ],
     ...
     ],
 };
@@ -72,15 +73,15 @@ ArrayOfThings1 = {
     'time': 1467314815,
     'readings': [
         'temperature': {
-	    'temperature': 89.7,
-	    ...
-	},
-	'numPeople': {
-	    'numPeople': 14,
-	    'certainty': .83,
-	    ...
-	},
-	...
+        'temperature': 89.7,
+        ...
+    },
+    'numPeople': {
+        'numPeople': 14,
+        'certainty': .83,
+        ...
+    },
+    ...
     ],
 };
 
