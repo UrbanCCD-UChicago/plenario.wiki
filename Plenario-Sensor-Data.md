@@ -6,9 +6,9 @@ This document concerns the web developer-focused sensor data API. I think the ne
 
 ---
 
-The sensor network (AoT is an instance of this class) is the top level object. It contains `nodes` (physical objects at a fixed location) and can report on `featuresOfInterest` (topics of observation). A feature of interest can contain multiple `observedProperties`, each reporting the value of a different aspect of the feature of interest. In addition to lists of its nodes and features of interest, the network metadata also contains basic reference information about the network.
+The sensor network (AoT is an instance of this class) is the top level object. It contains `nodes` (sensing devices at a fixed location) and can report on `featuresOfInterest` (subjects or topics of observation). A feature of interest can have multiple `observedProperties`, each containing the value of a different aspect of the feature of interest. In addition to lists of its nodes and features of interest, the network metadata also contains basic reference information about the network.
 
-*Note:* The `featureOfInterest` and `observedProperty` titles (along with `procedure` and `result` discussed later) are derived from the Observations and Measurements standard (https://en.wikipedia.org/wiki/Observations_and_Measurements) in order to allow easier integration with clients complying to this format. The question of whether or not complying with an existing data format is worthwhile is still an open one.
+*Note:* The `featureOfInterest` and `observedProperty` titles (along with `procedure` and `result` discussed later) are derived from the Observations and Measurements standard (https://en.wikipedia.org/wiki/Observations_and_Measurements) in order to allow easier integration with clients already using this format. The question of whether or not complying with an existing data format is worthwhile is still an open one.
 
 **Sample Metadata JSON for a Sensor Network**
 ```javascript
@@ -51,11 +51,13 @@ ArrayOfThings = {
 };
 ```
 
+Each node within the network can report on certain `featuresOfInterest`, collecting results through `procedures`. These procedures detail the physical and computational processes used to derive the result. The node metadata also contains immutable location and ID fields along with a version number (not comparable to other nodes version numbers across the network) that will increment when any procedure or feature of interest metadata field is updated.
+
 **Sample Metadata JSON for a Node**
 ```javascript
 ArrayOfThings1 = {
     'id': 'ArrayOfThings1',
-    'version': '1.2.5',
+    'version': '7',
     'location': [-87.91372618, 41.64625754],
     'featuresOfInterest': ['temperature', 'numPeople',...],
     'procedures': [
@@ -88,11 +90,13 @@ ArrayOfThings1 = {
 };
 ```
 
+Every node will report observations that contain the `results` of each feature of interest, marked with a timestamp. These results hold the values for each of the feature of interest's observed properties. 
+
 **Sample Observation JSON**
 ```javascript
 {
     'id': 'ArrayOfThings1',
-    'version': '1.2.5',
+    'version': '7',
     'time': 1467314815,
     'results': [
         'temperature': {
