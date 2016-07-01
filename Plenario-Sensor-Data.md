@@ -51,7 +51,7 @@ ArrayOfThings = {
 };
 ```
 
-Each node within the network can report on certain `featuresOfInterest`, collecting results through `procedures`. These procedures detail the physical and computational processes used to derive the result. The node metadata also contains immutable location and ID fields along with a version number (not comparable to other nodes version numbers across the network) that will increment when any procedure or feature of interest metadata field is updated.
+Each node within the network can report on certain `featuresOfInterest`, collecting results through `procedures`. These procedures detail the physical and computational processes used to derive the result. The node metadata also contains immutable location and ID fields and a version number (not comparable to other nodes version numbers across the network) that will increment when any procedure or feature of interest metadata field is updated.
 
 **Sample Metadata JSON for a Node**
 ```javascript
