@@ -8,7 +8,7 @@ This document concerns the web developer-focused sensor data API. I think the ne
 
 The sensor network (AoT is an instance of this class) is the top level object. It contains `nodes` (physical objects at a fixed location) and can report on `featuresOfInterest` (topics of observation). A feature of interest can contain multiple `observedProperties`, each reporting the value of a different aspect of the feature of interest. In addition to lists of its nodes and features of interest, the network metadata also contains basic reference information about the network.
 
-*Note:* The `featureOfInterest` and `observedProperty` titles (along with `procedure` and `result` discussed later) are derived from the Observations and Measurements standard (https://en.wikipedia.org/wiki/Observations_and_Measurements) in order to allow easier integration with clients complying to this system. The question of whether or not complying with an existing data format is worthwhile is still an open one.
+*Note:* The `featureOfInterest` and `observedProperty` titles (along with `procedure` and `result` discussed later) are derived from the Observations and Measurements standard (https://en.wikipedia.org/wiki/Observations_and_Measurements) in order to allow easier integration with clients complying to this format. The question of whether or not complying with an existing data format is worthwhile is still an open one.
 
 **Sample Metadata JSON for a Sensor Network**
 ```javascript
