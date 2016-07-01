@@ -112,9 +112,3 @@ Every node will report observations that contain the `results` of each feature o
     ],
 };
 ```
-
-**Remaining Questions:**
-
--Do we want single element lists for attributes and derivations?
-
--Does complying with OGC observation formatting standards, such as the SensorThings API (https://en.wikipedia.org/wiki/SensorThings_API), allow us to integrate into existing systems more easily?
