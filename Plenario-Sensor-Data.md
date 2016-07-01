@@ -4,18 +4,17 @@ I dumped my first thoughts on this topic [here](https://gist.github.com/WillEngl
 
 This document concerns the web developer-focused sensor data API. I think the needs of this community are different enough from the needs of the scientific community that they'll need different access methods (I'm skeptical that both can be reconciled in a single API, but I'm open to suggestions). I'll assume here that the Array of Things data producer will have a publication module that can export the data in different formats to different consumers. One such consumer will be a document store to distribute static data dumps with DOIs for scientific citation. Another consumer might be the [NOAA Meteorological Assimilation Data Ingest System](http://madis.noaa.gov/), with its own metadata requirements.
 
+**Sample Metadata JSON for a Sensor Network**
 ```javascript
-// Sample Metadata JSON for a Sensor Network
-
 ArrayOfThings = {
     'name': 'ArrayOfThings',
     'maintainer-email': 'data.engineer@uchicago.edu',
     'description': 'Brief description of this sensor network.'
     'info-link': 'https://arrayofthings.github.io/developers'
     'nodes': ['ArrayOfThings1', 'ArrayOfThings2',...],
-    'topics': [
+    'featuresOfInterest': [
         'temperature': {
-            'attributes': [
+            'observedProperties': [
                 'temperature': {
                     'type': 'numeric',
                     'unit': 'degrees Fahrenheit',
@@ -26,7 +25,7 @@ ArrayOfThings = {
             ...
         },
         'numPeople': {
-            'attributes': [
+            'observedProperties': [
                 'numPeople': [
                     'type': 'numeric',
                     'unit': 'people seen on camera',
@@ -34,7 +33,7 @@ ArrayOfThings = {
                 ],
                 'certainty': [
                     'type': 'numeric',
-                    'unit': 'certainty as a fraction',
+                    'unit': 'certainty of person count as a fraction',
                     ...
                 ],
                 ...
@@ -44,15 +43,16 @@ ArrayOfThings = {
         ...
     ],
 };
+```
 
-// Sample Metadata JSON for a Node
-
+**Sample Metadata JSON for a Node**
+```javascript
 ArrayOfThings1 = {
     'id': 'ArrayOfThings1',
     'version': '1.2.5',
     'location': [-87.91372618, 41.64625754],
-    'topics': ['temperature', 'numPeople',...],
-    'derivations': [
+    'featuresOfInterest': ['temperature', 'numPeople',...],
+    'procedures': [
         'temperature': [
             {
                 'sensor type': 'temperature sensor',
@@ -70,6 +70,8 @@ ArrayOfThings1 = {
             {
                 'sensor type': 'camera',
                 'sensor description': 'OV7670 300KP camera',
+                'height': 3.5,
+                'direction': 'NE',
                 'algorithm': 'Szeliski 2.5.46'
                 ...
             },
@@ -78,31 +80,30 @@ ArrayOfThings1 = {
         ...
     ]
 };
+```
 
-// Sample Observation JSON
-
+**Sample Observation JSON**
+```javascript
 {
     'id': 'ArrayOfThings1',
     'version': '1.2.5',
     'time': 1467314815,
-    'readings': [
+    'results': [
         'temperature': {
             'temperature': 89.7,
             ...
         },
         'numPeople': {
             'numPeople': 14,
-            'certainty': .83,
+            'certainty': 0.83,
             ...
         }
         ...
     ],
 };
+```
 
-/* 
-Remaining Questions:
+**Remaining Questions:**
 -Do we want single element lists for attributes and derivations?
 -Does complying with OGC observation formatting standards (https://en.wikipedia.org/wiki/Observations_and_Measurements) 
 allow us to integrate into existing client systems more easily? Is that worth it?
-*/
-```
