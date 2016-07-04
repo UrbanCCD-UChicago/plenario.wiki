@@ -91,28 +91,11 @@ I don't know what uncertainty metrics we'll actually be using, but that should i
 
 ### Nodes
 
-Facts about nodes:
+#### Immutable Metadata
 
-* They belong to a single network
-* They can only report on `FeaturesOfInterest` defined at the network level
-* They have a fixed location (for now)
-* Each node must explain how it reports on each topic
-* Node metadata is versioned
+Certain attributes of a node are so central that if they change, we need to consider it a different node. If a physical node is taken down from one street corner and moved to another, we'll need to consider it a new logical node with a new identifier. It's measuring a different location in the world, so we must consider it a distinct stream of data.
 
-First, recall the `nodeMetadata` field in the network object:
-
-```javascript
-GET /sensor-networks/arrayofthings
-{
-  ...
-  "nodeMetadata": {
-    "height": "meters",
-    "direction": "Cardinal directions. One of N, NE, E, SE, S, SW, W, NW"
-  }
-  ...
-}
-```
-That network level definition will help us interpret individual nodes' metadata. With that in mind, let's look at the first half of a node's metadata:
+These immutable attributes will include:
 
 ```javascript
 GET /nodes/arrayofthings1
@@ -127,13 +110,32 @@ GET /nodes/arrayofthings1
 }
 ```
 
-I'll call these the _immutable_ attributes of a node. If a physical node is taken down from one street corner and moved to another, we'll need to consider it a new logical node with a new identifier. It's measuring a different location in the world, so it must be considered a distinct stream of data.
+To interpret height and direction, recall the `nodeMetadata` field in the network object:
 
-Then what are the _mutable_ attributes of a node? Unlike a location change, these don't change the part of the world that is being measured, but they can change _how_ we're measuring it. A node can start reporting on a new `featureOfInterest` or change the method by which it derives its observations.
+```javascript
+GET /sensor-networks/arrayofthings
+{
+  ...
+  "nodeMetadata": {
+    "height": "meters",
+    "direction": "Cardinal directions. One of N, NE, E, SE, S, SW, W, NW"
+  }
+  ...
+}
+```
+
+#### Mutable Metadata
+
+Then what are the _mutable_ attributes of a node? Unlike a location change, these don't change the part of the world that is being measured, but they can change _how_ we're measuring it. A node can start reporting on a new `featureOfInterest` or change the method by which it derives a `featureOfInterest`. Any such change will trigger a version bump of the node metadata.
+
+The big idea is that a version bump shouldn't change the semantics of the observations. If a new temperature sensor is installed but it still meets the definition of the `temperature` feature of interest, then we can still consider it the same stream of temperature data. However, each observation will include its node's metadata version so that users can track down specifics.
+
+The mutable attributes are a list of every feature a node is reporting and the procedure it uses to derive each feature:
 
 ```javascript
 {  
   "id":"ArrayOfThings1",
+  ...
   "version":"7",
   "featuresOfInterest":[  
     "temperature",
@@ -141,9 +143,6 @@ Then what are the _mutable_ attributes of a node? Unlike a location change, thes
   ],
   "procedures":{  
     "temperature":{  
-      "isDerived":false,
-      "isAggregated":true,
-      "aggregationMethod":"average over all onboard temperature sensors",
       "sensors":[  
         {  
           "sensorType":"temperature sensor DS18B20+",
@@ -155,8 +154,6 @@ Then what are the _mutable_ attributes of a node? Unlike a location change, thes
         }
       ],
       "numPeople":{  
-        "isDerived":true,
-        "isAggregated":false,
         "sensors":[  
           {  
             "sensorType":"OV7670 300KP camera",
@@ -176,29 +173,54 @@ Then what are the _mutable_ attributes of a node? Unlike a location change, thes
 }
 ```
 
-_*Note:* The `featureOfInterest` and `observedProperty` titles (along with `procedure` and `result` discussed later) are derived from the Observations and Measurements standard (https://en.wikipedia.org/wiki/Observations_and_Measurements) in order to allow easier integration with clients already using this format. The question of whether or not complying with an existing data format is worthwhile is still an open one._
+We need to put a lot more thought in on how to represent the procedures, but that should get the idea across.
 
+### Observations
 
-Every node will report observations that contain the `results` of each feature of interest, marked with a timestamp. These results hold the values for each of the feature of interest's observed properties. 
+Before we discuss how to query observations, let's tie up the metadata discussion by examining how observations will be formatted. Observations will be uniquely identified by the node that captured them and the time of capture. Each observation's `results` object must contain a key for every `featureOfInterest` defined by its node (at the specified metadata version). If a node was unable to report on a given feature at a time, it will report null.
 
-**Sample Observation JSON**
 ```javascript
-{
-    'id': 'ArrayOfThings1',
-    ...
-    'version': '7',
-    'time': "2016-07-04T16:34:10",
-    'results': [
-        'temperature': {
-            'temperature': 89.7,
-            ...
-        },
-        'numPeople': {
-            'numPeople': 14,
-            'certainty': 0.83,
-            ...
-        }
-        ...
-    ],
-};
+{  
+  "nodeId":"ArrayOfThings1",
+  "time":"2016-07-04T16:34:10",
+  "nodeVersion":"9",
+  "results":{  
+    "temperature":{  
+      "temperature":89.7
+    },
+    "numPeople":{  
+      "numPeople":14,
+      "marginOfError":2
+    },
+    "standingWaterHeight":null
+  }
+}
 ```
+
+## Spatiotemporal Queries
+
+To return a set of observations from a single node,
+
+`/sensor-networks/<id>/nodes/<id>/query?<filters>`
+
+or from an entire network
+
+`/sensor-networks/<id>/query?<filters>`
+
+where there will be optional query parameters to filter on space, time, availability of features, and conditions on features (e.g. temperature > 75).
+
+To find the observation nearest to a point in space and time that contains a desired feature of interest:
+
+`/sensor-networks/<id>/nearest/<geom>/<timestamp>?featureOfInterest=<feature>`
+
+## Streaming
+
+We also want to provide a near real-time streaming API for clients to create dashboards, real time apps, and just to mirror all the data as it arrives.
+
+That would look like
+
+`/sensor-networks/<id>/nodes/<id>/stream`
+
+to open a websocket through which every incoming observation on this node will be pushed. For every observation in the network,
+
+`/sensor-networks/<id>/stream`
