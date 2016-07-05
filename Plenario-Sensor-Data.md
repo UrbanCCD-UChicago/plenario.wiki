@@ -157,8 +157,7 @@ The mutable attributes are a list of every feature a node is reporting and the p
         "sensors":[  
           {  
             "sensorType":"OV7670 300KP camera",
-            "datasheet":"arrayofthings.github.io/datasheets/OV7670",
-            "algorithm":"Szeliski 2.5.46"
+            "datasheet":"arrayofthings.github.io/datasheets/OV7670"
           }
         ],
         "algorithms":[  
