@@ -1,3 +1,5 @@
+_Comment thread [here](https://gist.github.com/WillEngler/53b00b11db9e0ef9a98c5a49032c7086). Feedback welcome!_
+
 I dumped my first thoughts on this topic [here](https://gist.github.com/WillEngler/76f873cf915d94cc1474). Here are my current thoughts. I'm writing this out so I have more to go in in conversations with stakeholders. None of this is final. I'm trying to converge on something concrete so we can move past proofs of concept.
 
 ## Scope: Just the Web Application API
