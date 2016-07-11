@@ -154,7 +154,8 @@ The mutable attributes are a list of every feature a node is reporting and the p
           "sensorType":"temperature sensor TMP36",
           "datasheet":"arrayofthings.github.io/datasheets/TMP36"
         }
-      ],
+      ]
+    },
       "numPeople":{  
         "sensors":[  
           {  
