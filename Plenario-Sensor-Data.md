@@ -182,6 +182,7 @@ We need to put a lot more thought in on how to represent the procedures, but tha
 Before we discuss how to query observations, let's tie up the metadata discussion by examining how observations will be formatted. Observations will be uniquely identified by the node that captured them and the time of capture. Each observation's `results` object must contain a key for every `featureOfInterest` defined by its node (at the specified metadata version). If a node was unable to report on a given feature at a time, it will report null.
 
 ```javascript
+// Sample data based on example metadata
 {  
   "nodeId":"ArrayOfThings1",
   "time":"2016-07-04T16:34:10",
@@ -196,6 +197,55 @@ Before we discuss how to query observations, let's tie up the metadata discussio
     },
     "standingWaterHeight":null
   }
+}
+
+// ... OR ...
+// Sample data based on node's current sensors
+{
+    "nodeId":"ArrayOfThings1",
+    "time":"2016-07-04T16:34:10",
+    "nodeVersion":"9",
+    "results":{
+        "temperature":{
+            "temperature":89.7
+        },
+        "atmosphericPressure":{
+            "atmosphericPressure":89.7
+        },
+        "relativeHumidity":{
+            "relativeHumidity":89.7
+        },
+        "lightIntensity":{
+            "lightIntensity":89.7
+        },
+        "acceleration":{
+            "X":89.7,
+            "Y":89.7,
+            "Z":89.7
+        },
+        "instantaneousSoundSample":{
+            "instantaneousSoundSample":89.7
+        },
+        "magneticFieldIntensity":{
+            "X":89.7,
+            "Y":89.7,
+            "Z":89.7
+        },
+        "concentrationOf":{
+            "SO2":89.7,
+            "H2S":89.7,
+            "O3":89.7,
+            "NO2":89.7,
+            "CO":89.7,
+            "reducingGases":89.7,
+            "oxidizingGases":89.7
+        },
+        "particulateMatter":{
+            "PM1":89.7,
+            "PM2.5":89.7,
+            "PM10":89.7
+        }
+    }
 }
 ```
 
