@@ -16,15 +16,15 @@ We then insert the values into the appropriate table.
 ```sql
      nodeid      |      datetime       |  sensor  | temperature | procedure
 -----------------+---------------------+----------+-------------+------------
- ArrayOfThings1  | 2008-02-15 15:15:15 |  TMP112  |     89.3    |   236AF7
- ArrayOfThings1  | 2008-02-15 15:15:15 |  HBT147  |     90.1    |   376CA9
+ ArrayOfThings1  | 2017-02-15 15:15:15 |  TMP112  |     89.3    |   236AF7
+ ArrayOfThings1  | 2017-02-15 15:15:15 |  HBT147  |     90.1    |   376CA9
 ```
 
 **Magnetic Field Table:**
 ```sql
      nodeid      |      datetime       | sensor  |  X  |  Y  |  Z  | procedure
 -----------------+---------------------+---------+-----+-----+-----+------------
- ArrayOfThings1  | 2008-02-15 15:15:15 | UBQ120  | 0.7 | 1.3 | 4.2 |   382BB2
+ ArrayOfThings1  | 2017-02-15 15:15:15 | UBQ120  | 0.7 | 1.3 | 4.2 |   382BB2
 ```
 
 The rows in these tables contain all the calibrated and interpreted values that we received, along with a procedure identifier, which points to a database of all past and present procedures. These procedures describe all plugins used to convert the raw value to an understandable sensor reading, along with any other information that is deemed necessary to understanding how the reading was generated.
