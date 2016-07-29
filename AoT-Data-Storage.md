@@ -2,11 +2,11 @@ When a sensor reading is received, plenario looks up the sensor from which the r
 
 **Sensor Table:**
 ```sql
-    sensor     |      properties       |  networkname  |              info  
+    sensor     |      properties       |  networkname  |              info
 ---------------+-----------------------+---------------+------------------------------------
     UBQ120     | ["magneticField.X",   | ArrayOfThings | {"datasheet": "UBQ120.datashe.et",
-                    "magneticField.Y",                      "info": "all necessary info"}
-                    "magneticField.Z"]
+                  "magneticField.Y",                      "info": "all necessary info"}
+                  "magneticField.Z"]
 ```
 
 We then insert the values into the appropriate table.
