@@ -7,8 +7,10 @@ When a sensor reading is received, plenario looks up the sensor from which the r
      UBQ120      | ["magneticField.X",   | ArrayOfThings | {"datasheet": "UBQ120.datashe.et",
                     "magneticField.Y",                      "info": "all necessary info"}
                     "magneticField.Z"]
+```
 
 We then insert the values into the appropriate table.
+
 
 **Temperature Table:**
 ```sql
